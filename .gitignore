@@ -1,0 +1,8 @@
+cache_lol/
+*.pyc
+__pycache__/
+# local inputs that are never part of the release
+weights/
+third_party/
+cache/
+data/

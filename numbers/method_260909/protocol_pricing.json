@@ -1,0 +1,64 @@
+{
+ "note": "The four protocol choices the title prices. Per-axis A/B here; the full sweeps are in protocol_sweep.json.",
+ "verified_local": "2026-09-09 23:01 KST",
+ "rectification": {
+  "what": "reference-mean rectification: the output's brightness is set from the reference before scoring",
+  "pairs": [
+   {
+    "model": "Retinexformer",
+    "benchmark": "Sony",
+    "plain": 24.438298441252588,
+    "rectified": 25.60206275552153,
+    "gain_db": 1.163764314268942,
+    "source": "repro/compare_methods.json agg['Sony/retinexformer'] psnr_gtmean minus psnr"
+   },
+   {
+    "model": "GSAD",
+    "benchmark": "LOL",
+    "plain": 22.808251613413724,
+    "rectified": 27.70647535807122,
+    "gain_db": 4.898223744657496,
+    "source": "evidence.json gsad round_gtmean minus round"
+   },
+   {
+    "model": "URetinex-Net",
+    "benchmark": "LOL",
+    "plain": 19.860033468893555,
+    "rectified": 21.329,
+    "gain_db": 1.468966531106446,
+    "source": "evidence.json uretinex gtratio minus fixed; the reference-derived ratio against the fixed ratio"
+   }
+  ],
+  "largest_gain_db": 4.898223744657496
+ },
+ "eight_bit_rule": {
+  "what": "rounding versus truncation when saving 8-bit output",
+  "delta_db": {
+   "woperc": 0.11029087851632724,
+   "wperc": 0.0314874052077343,
+   "retinexformer": 0.08182978770780736
+  },
+  "source": "evidence.json bit_rule_delta; three LOL checkpoints",
+  "range_db": [
+   0.0314874052077343,
+   0.11029087851632724
+  ]
+ },
+ "dataset_rendition": {
+  "what": "the Sony extreme-dark set is distributed in at least two renditions with different pixel conventions",
+  "cross_variant_psnr_round": 5.291012626876942,
+  "cross_variant_psnr_trunc": 5.314988027120861,
+  "frames": 598,
+  "reported_on_its_own": 22.904,
+  "is_a_difference": false,
+  "caveat": "5.29 is an absolute PSNR of one checkpoint on the other rendition, not a difference; the comparison is against the 22.904 that checkpoint reports on its own rendition. The other rendition is built with no gamma correction, so this is a cross-domain application, not a subtle convention difference.",
+  "source": "evidence.json cross_variant; the reported value in cross_rendition_source.json"
+ },
+ "sample_caveat": "Rectification and the aggregation convention are now swept over all 18 method-benchmark pairs (protocol_sweep.json). The 8-bit rule is priced on three LOL checkpoints and the rendition on one checkpoint over 598 frames.",
+ "synced_local": "2026-09-10 09:01 KST",
+ "aggregation_convention": {
+  "what": "frame-mean PSNR against the PSNR of the pooled MSE",
+  "see": "protocol_sweep.json aggregation_convention",
+  "sign_note": "Non-negative by AM-GM; the dump supplies the magnitude, not the sign."
+ }
+}
