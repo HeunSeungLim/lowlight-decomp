@@ -71,6 +71,7 @@ the result with this text cell by cell and also checks the numbers in the runnin
     smid_sdsd_analyze.py               (j) the analysis of the plan                          -> smid_sdsd_anchor.json
     smid_sdsd_units.py                 (j) per-unit summary added after the results were seen -> smid_sdsd_units.json
     sdsd_pair_similarity.py            (j) an SDSD test folder against its partner folder    -> sdsd_pair_similarity.json
+    smid_sdsd_multiplier.py            (j) multiplier against the oracle gain, changed frames -> smid_sdsd_multiplier.json
     audit/audit_smid_sdsd.py           (j) independent recomputation                         -> audit/audit_smid_sdsd.json
     stats_smid_sdsd/                   per-frame statistics written by smid_sdsd_run.py
 
@@ -95,8 +96,8 @@ from any directory.
 
     receipts only           check_readme_numbers.py, make_protocol_tables.py, rank_under_protocol.py,
                             rect_vs_global_share.py, scene_level_robustness.py, smid_sdsd_analyze.py,
-                            smid_sdsd_units.py, audit/audit_newbench_recompute.py compare | extras,
-                            audit/audit_smid_sdsd.py compare
+                            smid_sdsd_units.py, smid_sdsd_multiplier.py,
+                            audit/audit_newbench_recompute.py compare | extras, audit/audit_smid_sdsd.py compare
     benchmarks and caches   multiplier_vs_oracle_all.py, band_corr_sony_models.py, band_blockfit_per_method.py:
                             the Sony and LOL-v1 frames, the Retinexformer Sony cache ($LLCACHE) and the output
                             caches numbers/cache_<method>/ and numbers/LOLv1_woperc/ of the top-level README;
@@ -125,8 +126,8 @@ in (a). `newbench_infer.py` needs a GPU and was not run again; its outputs are c
     Python 3.13.9, NumPy 2.2.6, SciPy 1.16.3, Pillow 12.3.0, OpenCV 5.0.0, PyTorch 2.10.0 (CPU)
 
 The scripts added later for (f) and (j) were checked in the same way, from a copy laid out like this release.
-`rect_vs_global_share.py`, `smid_sdsd_units.py`, `sdsd_pair_similarity.py` and both stages of
-`audit/audit_smid_sdsd.py` reproduced their recorded files exactly. `smid_sdsd_analyze.py` reproduced every
+`rect_vs_global_share.py`, `smid_sdsd_units.py`, `smid_sdsd_multiplier.py`, `sdsd_pair_similarity.py` and both
+stages of `audit/audit_smid_sdsd.py` reproduced their recorded files exactly. `smid_sdsd_analyze.py` reproduced every
 number and differs only in the `prereg_sha256` string explained in (j). `smid_sdsd_run.py` was not run again;
 its path resolution and its listing of the units were checked against the recorded counts. These reruns used
 the following versions.
@@ -1117,11 +1118,12 @@ The training side uses the first four frames of every training unit, as the plan
 | SDSD-indoor | 224 | 308 | 0.0386 | 0.0465 | 1.21 | yes | 1.003 | 0.978 |
 | SDSD-outdoor | 424 | 500 | 0.0535 | 0.1204 | 2.25 | yes | 1.032 | 0.928 |
 
-Post hoc. The next four tables were computed after the results above had been seen (`smid_sdsd_units.py`,
-`sdsd_pair_similarity.py`). The first counts the test units by what the rule does to them. Every unit whose
-reference does not saturate is changed by the rule and has a negative mean gain, on all three benchmarks. Most
-units whose reference saturates are left unchanged, because their output already reaches the ceiling. Of the
-changed ones, those of SDSD-indoor all lose, and those of the other two benchmarks are mixed.
+Post hoc. The next six tables were computed after the results above had been seen (`smid_sdsd_units.py`,
+`sdsd_pair_similarity.py`, `smid_sdsd_multiplier.py`). The first counts the test units by what the rule does
+to them. Every unit whose reference does not saturate is changed by the rule and has a negative mean gain, on
+all three benchmarks. Most units whose reference saturates are left unchanged, because their output already
+reaches the ceiling. Of the changed ones, those of SDSD-indoor all lose, and those of the other two benchmarks
+are mixed.
 
 <!-- table: smid_units_summary -->
 | benchmark | reference saturates: units | unchanged | changed | negative mean gain | positive mean gain | reference does not saturate: units | unchanged | changed | negative mean gain | positive mean gain |
@@ -1173,6 +1175,26 @@ repeats of one view, but their references are more alike than those of folders w
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | SDSD-indoor | 6 | -0.268 | +0.301 | +0.478 | 15 | +0.031 | +0.449 |
 | SDSD-outdoor | 10 | +0.140 | +0.395 | +0.794 | 45 | +0.101 | +0.720 |
+
+The last two tables repeat for the three pairs of this section the comparison of (d) between the multiplier
+and the oracle gain: on the test frames the rule changes, where abs(p - 1) exceeds 0.0001 as in (d), the rank
+correlation of log p with log a*, and the share of frames with a* > 1 among the changed frames and among all
+test frames. T3 of the plan is stated only for a benchmark on which the precondition holds, so these values are
+not part of a decision; they are descriptive. Added to the fourteen pairs outside Sony of (d), whose rank
+correlations run from -0.47 to +0.54, they give seventeen pairs outside Sony with a range of -0.47 to +0.61.
+
+<!-- table: smid_multiplier -->
+| benchmark | test frames | changed frames (abs(p - 1) above 0.0001) | Spearman(log p, log a*) on changed | a* > 1 among changed (%) | a* > 1 among all frames (%) |
+| --- | --- | --- | --- | --- | --- |
+| SMID | 5046 | 3131 | +0.097 | 41.5 | 41.6 |
+| SDSD-indoor | 308 | 252 | +0.306 | 25.0 | 28.9 |
+| SDSD-outdoor | 500 | 450 | +0.615 | 29.1 | 31.2 |
+
+<!-- table: smid_multiplier_range -->
+| pairs outside Sony | count | Spearman on changed frames, smallest and largest |
+| --- | --- | --- |
+| the pairs of (d) | 14 | -0.47 and +0.54 |
+| with the three pairs of this section | 17 | -0.47 and +0.61 |
 
 Independent recomputation. `audit/audit_smid_sdsd.py` was written separately from the two scripts above and
 shares no function with them. It lists the units from the folders with its own code, recomputes s_B from the

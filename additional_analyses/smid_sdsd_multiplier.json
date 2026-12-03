@@ -1,0 +1,49 @@
+{
+ "eps": 0.0001,
+ "rows": [
+  {
+   "bench": "SMID",
+   "n": 5046,
+   "changed": 3131,
+   "changed_frac": 0.6204914783987316,
+   "spearman": 0.09706612440876063,
+   "need_brighten_changed": 0.4148834238262536,
+   "need_brighten_all": 0.4163694015061435,
+   "p_below_one": 0
+  },
+  {
+   "bench": "SDSD_indoor",
+   "n": 308,
+   "changed": 252,
+   "changed_frac": 0.8181818181818182,
+   "spearman": 0.3058573160773057,
+   "need_brighten_changed": 0.25,
+   "need_brighten_all": 0.288961038961039,
+   "p_below_one": 0
+  },
+  {
+   "bench": "SDSD_outdoor",
+   "n": 500,
+   "changed": 450,
+   "changed_frac": 0.9,
+   "spearman": 0.6148283201398526,
+   "need_brighten_changed": 0.2911111111111111,
+   "need_brighten_all": 0.312,
+   "p_below_one": 0
+  }
+ ],
+ "outside_sony": {
+  "pairs": 14,
+  "spearman_range": [
+   -0.46616733649981734,
+   0.5392857142857141
+  ]
+ },
+ "outside_sony_with_these": {
+  "pairs": 17,
+  "spearman_range": [
+   -0.46616733649981734,
+   0.6148283201398526
+  ]
+ }
+}

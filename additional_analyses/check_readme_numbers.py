@@ -843,6 +843,23 @@ def _sdsd_pair_similarity():
             "pairs of test folders with different names", "their correlation: median", "largest"], rows
 
 
+@table("smid_multiplier")
+def _smid_multiplier():
+    M = J("smid_sdsd_multiplier.json")
+    rows = [[SSNAME[r["bench"]], str(r["n"]), str(r["changed"]), s(r["spearman"], 3), pct(r["need_brighten_changed"]),
+             pct(r["need_brighten_all"])] for r in M["rows"]]
+    return ["benchmark", "test frames", f"changed frames (abs(p - 1) above {M['eps']:g})", "Spearman(log p, log a*) on changed",
+            "a* > 1 among changed (%)", "a* > 1 among all frames (%)"], rows
+
+
+@table("smid_multiplier_range")
+def _smid_multiplier_range():
+    M = J("smid_sdsd_multiplier.json")
+    row = lambda name, d: [name, str(d["pairs"]), f"{s(d['spearman_range'][0], 2)} and {s(d['spearman_range'][1], 2)}"]
+    return ["pairs outside Sony", "count", "Spearman on changed frames, smallest and largest"], [
+        row("the pairs of (d)", M["outside_sony"]), row("with the three pairs of this section", M["outside_sony_with_these"])]
+
+
 @table("smid_audit")
 def _smid_audit():
     U = J("audit/audit_smid_sdsd.json")
