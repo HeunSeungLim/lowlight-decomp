@@ -1,0 +1,156 @@
+{
+ "LOL": {
+  "n": 11,
+  "plain_order": [
+   "Retinexformer",
+   "SNR-Net",
+   "LLFormer",
+   "CIDNet",
+   "GSAD",
+   "LightenDiffusion",
+   "URetinex-Net",
+   "Zero-DCE++",
+   "SCI",
+   "AR (in-house)",
+   "CLAHE"
+  ],
+  "rect_order": [
+   "CIDNet",
+   "GSAD",
+   "Retinexformer",
+   "SNR-Net",
+   "LLFormer",
+   "URetinex-Net",
+   "LightenDiffusion",
+   "Zero-DCE++",
+   "AR (in-house)",
+   "SCI",
+   "CLAHE"
+  ],
+  "pooled_order": [
+   "Retinexformer",
+   "SNR-Net",
+   "LLFormer",
+   "CIDNet",
+   "GSAD",
+   "LightenDiffusion",
+   "URetinex-Net",
+   "Zero-DCE++",
+   "SCI",
+   "AR (in-house)",
+   "CLAHE"
+  ],
+  "swaps_plain_vs_rect": [
+   8,
+   55
+  ],
+  "swaps_plain_vs_pooled": [
+   0,
+   55
+  ],
+  "plain": {
+   "CLAHE": 9.132,
+   "Zero-DCE++": 15.344,
+   "SCI": 14.854,
+   "AR (in-house)": 11.041,
+   "LightenDiffusion": 20.116,
+   "URetinex-Net": 19.86,
+   "SNR-Net": 24.61,
+   "LLFormer": 23.648,
+   "GSAD": 22.808,
+   "Retinexformer": 25.152,
+   "CIDNet": 23.609
+  },
+  "rect": {
+   "CLAHE": 18.942,
+   "Zero-DCE++": 20.076,
+   "SCI": 19.053,
+   "AR (in-house)": 19.939,
+   "LightenDiffusion": 23.72,
+   "URetinex-Net": 24.619,
+   "SNR-Net": 26.812,
+   "LLFormer": 26.106,
+   "GSAD": 27.706,
+   "Retinexformer": 27.169,
+   "CIDNet": 28.229
+  },
+  "pooled": {
+   "CLAHE": 8.316,
+   "Zero-DCE++": 13.317,
+   "SCI": 12.753,
+   "AR (in-house)": 9.84,
+   "LightenDiffusion": 19.081,
+   "URetinex-Net": 18.217,
+   "SNR-Net": 22.421,
+   "LLFormer": 21.132,
+   "GSAD": 19.498,
+   "Retinexformer": 24.234,
+   "CIDNet": 20.643
+  }
+ },
+ "Sony": {
+  "n": 7,
+  "plain_order": [
+   "Retinexformer",
+   "SNR-Net",
+   "LightenDiffusion",
+   "CLAHE",
+   "AR (in-house)",
+   "Zero-DCE++",
+   "SCI"
+  ],
+  "rect_order": [
+   "Retinexformer",
+   "SNR-Net",
+   "LightenDiffusion",
+   "CLAHE",
+   "Zero-DCE++",
+   "SCI",
+   "AR (in-house)"
+  ],
+  "pooled_order": [
+   "Retinexformer",
+   "SNR-Net",
+   "LightenDiffusion",
+   "CLAHE",
+   "AR (in-house)",
+   "Zero-DCE++",
+   "SCI"
+  ],
+  "swaps_plain_vs_rect": [
+   2,
+   21
+  ],
+  "swaps_plain_vs_pooled": [
+   0,
+   21
+  ],
+  "plain": {
+   "CLAHE": 13.321,
+   "Zero-DCE++": 12.737,
+   "SCI": 11.805,
+   "AR (in-house)": 12.929,
+   "LightenDiffusion": 17.093,
+   "SNR-Net": 22.867,
+   "Retinexformer": 24.438
+  },
+  "rect": {
+   "CLAHE": 14.748,
+   "Zero-DCE++": 12.746,
+   "SCI": 12.731,
+   "AR (in-house)": 12.666,
+   "LightenDiffusion": 17.986,
+   "SNR-Net": 24.109,
+   "Retinexformer": 25.602
+  },
+  "pooled": {
+   "CLAHE": 12.349,
+   "Zero-DCE++": 11.575,
+   "SCI": 10.74,
+   "AR (in-house)": 11.829,
+   "LightenDiffusion": 15.702,
+   "SNR-Net": 21.312,
+   "Retinexformer": 22.988
+  }
+ }
+}

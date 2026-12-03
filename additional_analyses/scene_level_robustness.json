@@ -1,0 +1,29 @@
+{
+ "n_scenes": 50,
+ "acting_scenes": 17,
+ "pearson": 0.7114338090158355,
+ "spearman": 0.32843137254901966,
+ "spearman_p": 0.19806893186877195,
+ "direction_right": 13,
+ "base_rate_scenes": [
+  25,
+  50
+ ],
+ "loo_min_pearson": 0.28843688804141493,
+ "loo_min_scene": "10167",
+ "loo_max_pearson": 0.7559924240151185,
+ "boot95_pearson": [
+  -0.04098912025490099,
+  0.9019516654848118
+ ],
+ "boot95_spearman": [
+  -0.2761705974363662,
+  0.8064576088259976
+ ],
+ "pooled_gain_db": 0.20566703344510812,
+ "best_scene": "10167",
+ "best_scene_share_of_summed_gain": 0.4145051905615953,
+ "frames_acting": 148,
+ "frames_need_brighten": 301,
+ "frames_need_brighten_untouched": 179
+}

@@ -1,0 +1,7 @@
+# sha256 of PREREG2_smid_sdsd_261203.md as recorded at the time (local clock, KST = UTC+9).
+# The recorded values are hashes of the frozen file kept by the authors:
+#   e420bb580c2556cc165717f4b794935f390ff0f12f167e6172046c44d8611901  2026-12-03 08:32:21 KST  as first written, before any download had succeeded
+#   a13872c4e1aa946a004eee6aa973fbe0517ca4ea5f3f681e9c444aad03baf7e2  2026-12-03 11:37:30 KST  with amendment 1 appended, before any result on a test frame existed
+# The copy in this folder replaces 8 spans of that file, in 6 lines, by bracketed placeholders
+# (README, section (j)), so it has a hash of its own, checkable with `sha256sum -c`:
+4cf79a1bbb51fe13f668301571e6317af557dc60e4e149ee017b39f510ec8efc  PREREG2_smid_sdsd_261203.md

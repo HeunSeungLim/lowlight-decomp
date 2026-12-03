@@ -1,0 +1,56 @@
+Table 1 regrouped by how each method was trained. Shares in percent of squared error (pooled over frames):
+gl. global gain, ch. additional per-channel gain, res. remainder. D16 = control-corrected 16-pixel block-gain
+oracle over the whole-frame fit, dB. Values are the unrounded dump values printed to Table 1's digits.
+Grouping follows the method descriptions in Sec. 3: reference-trained networks (paired), LightenDiffusion
+(unpaired), Zero-DCE++ (zero-reference), SCI (unsupervised), AR (in-house, self-supervised), CLAHE (training-free).
+
+== LOL ==
+group / method                               superv.          diff.   PSNR   gl.   ch.  res.   D16
+--------------------------------------------------------------------------------------------------
+paired-supervised (n=6)
+   range: PSNR 19.86-25.15 | gl. 41.4-80.9 | ch. 1.1-4.3 | res. 17.8-54.5 | D16 1.13-2.29
+   URetinex-Net                              paired           no     19.86  73.5   3.2  23.2  1.73
+   SNR-Net                                   paired           no     24.61  53.7   4.3  42.0  1.15
+   LLFormer                                  paired           no     23.65  63.9   3.0  33.2  1.13
+   GSAD                                      paired           yes    22.81  80.9   1.3  17.8  1.37
+   Retinexformer                             paired           no     25.15  41.4   4.1  54.5  1.17
+   CIDNet                                    paired           no     23.61  75.7   1.1  23.3  2.29
+unpaired / zero-reference / self-supervised (n=4)
+   range: PSNR 11.04-20.12 | gl. 62.7-86.5 | ch. 0.8-3.6 | res. 12.7-33.7 | D16 0.88-1.87
+   Zero-DCE++                                zero-reference   no     15.34  75.7   3.4  20.9  0.88
+   SCI                                       unsupervised     no     14.85  70.1   2.1  27.8  1.74
+   AR (in-house)                             self-supervised  no     11.04  86.5   0.8  12.7  0.96
+   LightenDiffusion                          unpaired         yes    20.12  62.7   3.6  33.7  1.87
+classical / input (n=2)
+   range: PSNR 7.77-9.13 | gl. 88.2-88.2 | ch. 0.4-0.7 | res. 11.2-11.4 | D16 2.99-3.15
+   Input                                     none             no      7.77  88.2   0.7  11.2  3.15
+   CLAHE                                     none (classical) no      9.13  88.2   0.4  11.4  2.99
+   Retinexformer +anc. (ours; printed row)   paired + rule    no     22.47  77.7   1.6  20.7  1.17
+
+== Sony ==
+group / method                               superv.          diff.   PSNR   gl.   ch.  res.   D16
+--------------------------------------------------------------------------------------------------
+paired-supervised (n=2)
+   range: PSNR 22.87-24.44 | gl. 27.0-33.6 | ch. 8.8-9.9 | res. 56.5-64.2 | D16 1.19-1.35
+   SNR-Net                                   paired           no     22.87  33.6   9.9  56.5  1.35
+   Retinexformer                             paired           no     24.44  27.0   8.8  64.2  1.19
+unpaired / zero-reference / self-supervised (n=4)
+   range: PSNR 11.80-17.09 | gl. 15.0-41.4 | ch. 3.5-23.9 | res. 48.8-81.5 | D16 0.75-1.71
+   Zero-DCE++                                zero-reference   no     12.74  28.4   6.3  65.3  1.27
+   SCI                                       unsupervised     no     11.80  41.4   4.4  54.3  1.02
+   AR (in-house)                             self-supervised  no     12.93  15.0   3.5  81.5  0.75
+   LightenDiffusion                          unpaired         yes    17.09  27.3  23.9  48.8  1.71
+classical / input (n=2)
+   range: PSNR 11.50-13.32 | gl. 21.7-26.2 | ch. 4.1-4.6 | res. 69.7-73.7 | D16 1.14-1.22
+   Input                                     none             no     11.50  21.7   4.6  73.7  1.14
+   CLAHE                                     none (classical) no     13.32  26.2   4.1  69.7  1.22
+   Retinexformer +anc. (ours; printed row)   paired + rule    no     24.64  22.8   9.3  67.9  1.19
+
+Arithmetic on the rows above (method rows only, Input excluded):
+  LOL (n=11): Spearman of PSNR with gl. -0.73, ch. +0.65, res. +0.79, D16 -0.18;
+      global share spans 41.4-80.9 within paired-supervised and 62.7-86.5 within unpaired/zero-reference/self-supervised.
+  Sony (n=7): Spearman of PSNR with gl. -0.25, ch. +0.57, res. -0.14, D16 +0.39;
+      global share spans 27.0-33.6 within paired-supervised and 15.0-41.4 within unpaired/zero-reference/self-supervised.
+
+Group ranges are min-max over the group's methods; the '+anc.' row is the correction applied to a
+paired-supervised model and is not counted in any range.

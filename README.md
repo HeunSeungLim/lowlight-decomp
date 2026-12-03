@@ -6,6 +6,8 @@ numbers/         per-frame dumps every table and number in the paper is generate
 paper_tables/    the manuscript sources, the generators that turn numbers/ into the LaTeX rows and prose
                  macros, and the audit that checks every number printed in the compiled PDF against numbers/
 figures/         generators of the figures (see figures/README.md)
+additional_analyses/  analyses run after submission, with their own README, result files and checks;
+                 nothing printed in the manuscript is generated there
 
 The working reports under numbers/ (`*.md`), the log files and many code comments are written in Korean. Some
 generators parse those reports, so they are kept as recorded.

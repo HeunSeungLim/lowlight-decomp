@@ -1,0 +1,472 @@
+{
+ "protocol": {
+  "LOL/clahe": {
+   "method": "CLAHE",
+   "family": "F",
+   "plain": 9.132288670430164,
+   "rectification": 9.809724006025998,
+   "eight_bit_dump": 0.0,
+   "eight_bit_printed": null,
+   "aggregation": 0.8161912123322814,
+   "n": 15
+  },
+  "LOL/zerodcepp": {
+   "method": "Zero-DCE++",
+   "family": "F",
+   "plain": 15.34408886131183,
+   "rectification": 4.732294540624386,
+   "eight_bit_dump": 0.06607070583254604,
+   "eight_bit_printed": null,
+   "aggregation": 2.027301564434266,
+   "n": 15
+  },
+  "LOL/sci": {
+   "method": "SCI",
+   "family": "F",
+   "plain": 14.853782766827722,
+   "rectification": 4.199409123193652,
+   "eight_bit_dump": 0.06980145928412718,
+   "eight_bit_printed": null,
+   "aggregation": 2.101018427777488,
+   "n": 15
+  },
+  "LOL/ar": {
+   "method": "AR (in-house)",
+   "family": "F",
+   "plain": 11.040531406200826,
+   "rectification": 8.89867840166029,
+   "eight_bit_dump": 0.05601561502292718,
+   "eight_bit_printed": null,
+   "aggregation": 1.2006449964308583,
+   "n": 15
+  },
+  "LOL/lightendiff": {
+   "method": "LightenDiffusion",
+   "family": "U",
+   "plain": 20.115796036268044,
+   "rectification": 3.604559574466279,
+   "eight_bit_dump": 0.048061619182036,
+   "eight_bit_printed": null,
+   "aggregation": 1.0346974446254222,
+   "n": 15
+  },
+  "LOL/uretinex": {
+   "method": "URetinex-Net",
+   "family": "P",
+   "plain": 19.860032732781473,
+   "rectification": 4.7585689328236,
+   "eight_bit_dump": 0.018065487164662386,
+   "eight_bit_printed": null,
+   "aggregation": 1.6429142679078268,
+   "n": 15
+  },
+  "LOL/snrnet": {
+   "method": "SNR-Net",
+   "family": "P",
+   "plain": 24.609534151538394,
+   "rectification": 2.2022257010763475,
+   "eight_bit_dump": 0.011440014797013731,
+   "eight_bit_printed": null,
+   "aggregation": 2.1880471974295865,
+   "n": 15
+  },
+  "LOL/llformer": {
+   "method": "LLFormer",
+   "family": "P",
+   "plain": 23.648463729272382,
+   "rectification": 2.4572811603515774,
+   "eight_bit_dump": 0.011199520852255063,
+   "eight_bit_printed": null,
+   "aggregation": 2.516938129854637,
+   "n": 15
+  },
+  "LOL/gsad": {
+   "method": "GSAD",
+   "family": "P",
+   "plain": 22.808251339375815,
+   "rectification": 4.898224835443166,
+   "eight_bit_dump": 0.07883864169762234,
+   "eight_bit_printed": null,
+   "aggregation": 3.310191507374931,
+   "n": 15
+  },
+  "LOL/retinexformer": {
+   "method": "Retinexformer",
+   "family": "P",
+   "plain": 25.152286748364354,
+   "rectification": 2.01704625039919,
+   "eight_bit_dump": 0.0818289969105237,
+   "eight_bit_printed": 0.08182978770780736,
+   "aggregation": 0.9179102666604315,
+   "n": 15
+  },
+  "LOL/cidnet_woperc": {
+   "method": "CIDNet",
+   "family": "P",
+   "plain": 23.60867035330826,
+   "rectification": 4.620008440867593,
+   "eight_bit_dump": 0.11028951275282495,
+   "eight_bit_printed": 0.11029087851632724,
+   "aggregation": 2.9653136959452375,
+   "n": 15
+  },
+  "Sony/clahe": {
+   "method": "CLAHE",
+   "family": "F",
+   "plain": 13.320693316049619,
+   "rectification": 1.427768538286566,
+   "eight_bit_dump": 0.0,
+   "eight_bit_printed": null,
+   "aggregation": 0.9712828681962087,
+   "n": 598
+  },
+  "Sony/zerodcepp": {
+   "method": "Zero-DCE++",
+   "family": "F",
+   "plain": 12.736862671506568,
+   "rectification": 0.009496607439501759,
+   "eight_bit_dump": -0.004257222483733614,
+   "eight_bit_printed": null,
+   "aggregation": 1.1615852998333747,
+   "n": 598
+  },
+  "Sony/sci": {
+   "method": "SCI",
+   "family": "F",
+   "plain": 11.804710281096277,
+   "rectification": 0.9266777641528989,
+   "eight_bit_dump": -0.00809559318416575,
+   "eight_bit_printed": null,
+   "aggregation": 1.0649448233529686,
+   "n": 598
+  },
+  "Sony/ar": {
+   "method": "AR (in-house)",
+   "family": "F",
+   "plain": 12.928883857915142,
+   "rectification": -0.2633624459412651,
+   "eight_bit_dump": 0.027084304552529304,
+   "eight_bit_printed": null,
+   "aggregation": 1.1001768171137982,
+   "n": 598
+  },
+  "Sony/lightendiff": {
+   "method": "LightenDiffusion",
+   "family": "U",
+   "plain": 17.09258155137507,
+   "rectification": 0.8931040412387112,
+   "eight_bit_dump": 0.017015999907162183,
+   "eight_bit_printed": null,
+   "aggregation": 1.3906569929031676,
+   "n": 598
+  },
+  "Sony/snrnet": {
+   "method": "SNR-Net",
+   "family": "P",
+   "plain": 22.86723387540167,
+   "rectification": 1.24217906944655,
+   "eight_bit_dump": 0.010399898742772251,
+   "eight_bit_printed": null,
+   "aggregation": 1.5553735381178555,
+   "n": 598
+  },
+  "Sony/retinexformer": {
+   "method": "Retinexformer",
+   "family": "P",
+   "plain": 24.438298441252588,
+   "rectification": 1.163764314268942,
+   "eight_bit_dump": 0.011488473908926267,
+   "eight_bit_printed": null,
+   "aggregation": 1.4501879180934942,
+   "n": 598
+  },
+  "LOL/cidnet_wperc": {
+   "method": "CIDNet (perc.)",
+   "family": "P",
+   "plain": 23.839758026344267,
+   "rectification": 3.8864044814511196,
+   "eight_bit_dump": 0.03148615982502534,
+   "eight_bit_printed": 0.0314874052077343,
+   "aggregation": 3.217083445202455,
+   "n": 15
+  }
+ },
+ "ranges": {
+  "rect_all": [
+   -0.2633624459412651,
+   9.809724006025998
+  ],
+  "rect_paired": [
+   1.163764314268942,
+   4.898224835443166
+  ],
+  "bit_printed3": [
+   0.0314874052077343,
+   0.11029087851632724
+  ],
+  "bit_dump18": [
+   -0.00809559318416575,
+   0.11028951275282495
+  ],
+  "agg_all": [
+   0.8161912123322814,
+   3.310191507374931
+  ]
+ },
+ "rendition_example": {
+  "what": "the Sony extreme-dark set is distributed in at least two renditions with different pixel conventions",
+  "cross_variant_psnr_round": 5.291012626876942,
+  "cross_variant_psnr_trunc": 5.314988027120861,
+  "frames": 598,
+  "reported_on_its_own": 22.904,
+  "is_a_difference": false,
+  "caveat": "5.29 is an absolute PSNR of one checkpoint on the other rendition, not a difference; the comparison is against the 22.904 that checkpoint reports on its own rendition. The other rendition is built with no gamma correction, so this is a cross-domain application, not a subtle convention difference.",
+  "source": "evidence.json cross_variant; the reported value in cross_rendition_source.json"
+ },
+ "shares_by_group": {
+  "LOL/paired-supervised": {
+   "psnr": [
+    19.860032732781473,
+    25.152286748364354
+   ],
+   "glob": [
+    41.37692233637221,
+    80.91841949688144
+   ],
+   "chan": [
+    1.0639550140780718,
+    4.305661557895424
+   ],
+   "resid": [
+    17.75932069485608,
+    54.512808953854716
+   ],
+   "d16": [
+    1.1268838846385734,
+    2.288902030582083
+   ]
+  },
+  "LOL/unpaired / zero-reference / self-supervised": {
+   "psnr": [
+    11.040531406200826,
+    20.115796036268048
+   ],
+   "glob": [
+    62.685696177775995,
+    86.48985988972176
+   ],
+   "chan": [
+    0.7745652493980243,
+    3.6268523056745137
+   ],
+   "resid": [
+    12.73557486088024,
+    33.68745151654947
+   ],
+   "d16": [
+    0.881354237397936,
+    1.8674583729096312
+   ]
+  },
+  "LOL/classical / input": {
+   "psnr": [
+    7.773328136578076,
+    9.132288670430164
+   ],
+   "glob": [
+    88.15384998283974,
+    88.18277786770695
+   ],
+   "chan": [
+    0.413076600532484,
+    0.6625434275672636
+   ],
+   "resid": [
+    11.183606589592983,
+    11.404145531760578
+   ],
+   "d16": [
+    2.99125112926858,
+    3.1507621601224436
+   ]
+  },
+  "Sony/paired-supervised": {
+   "psnr": [
+    22.86723387540167,
+    24.438298441252588
+   ],
+   "glob": [
+    27.03406682783135,
+    33.56585085270891
+   ],
+   "chan": [
+    8.75479662007761,
+    9.93552564820241
+   ],
+   "resid": [
+    56.49862349908866,
+    64.211136552091
+   ],
+   "d16": [
+    1.1937165584343141,
+    1.3531866651822924
+   ]
+  },
+  "Sony/unpaired / zero-reference / self-supervised": {
+   "psnr": [
+    11.804710281096277,
+    17.09258155137507
+   ],
+   "glob": [
+    14.984232736907622,
+    41.39265975410878
+   ],
+   "chan": [
+    3.521203583206144,
+    23.85469651123908
+   ],
+   "resid": [
+    48.81545238572338,
+    81.49456367988607
+   ],
+   "d16": [
+    0.7487492739030515,
+    1.7107008033529354
+   ]
+  },
+  "Sony/classical / input": {
+   "psnr": [
+    11.503935262317574,
+    13.320693316049619
+   ],
+   "glob": [
+    21.694723809525858,
+    26.200010895547358
+   ],
+   "chan": [
+    4.137879496054359,
+    4.63551283975882
+   ],
+   "resid": [
+    69.66210960839831,
+    73.66976335071523
+   ],
+   "d16": [
+    1.1389594832972154,
+    1.222708260495855
+   ]
+  }
+ },
+ "observations": {
+  "LOL": {
+   "spearman_psnr_vs": {
+    "glob": -0.7272727272727273,
+    "chan": 0.6454545454545455,
+    "resid": 0.7909090909090909,
+    "d16": -0.18181818181818188
+   },
+   "n": 11,
+   "glob_paired": [
+    41.37692233637221,
+    80.91841949688144
+   ],
+   "glob_unpaired": [
+    62.685696177775995,
+    86.48985988972176
+   ]
+  },
+  "Sony": {
+   "spearman_psnr_vs": {
+    "glob": -0.25,
+    "chan": 0.5714285714285714,
+    "resid": -0.1428571428571428,
+    "d16": 0.3928571428571429
+   },
+   "n": 7,
+   "glob_paired": [
+    27.03406682783135,
+    33.56585085270891
+   ],
+   "glob_unpaired": [
+    14.984232736907622,
+    41.39265975410878
+   ]
+  }
+ },
+ "checks": [
+  {
+   "check": "dump sha256 equals the one protocol_sweep.json records",
+   "ok": true,
+   "detail": "this copy 208ce6e813ba vs recorded 208ce6e813ba; numbers are re-derived below either way"
+  },
+  {
+   "check": "per-frame mse reproduces per-frame psnr",
+   "ok": true,
+   "detail": "max abs diff 7.11e-15 dB"
+  },
+  {
+   "check": "receipt lists the same 18 pairs as Table 1",
+   "ok": true,
+   "detail": "18 rectification rows, 18 aggregation rows"
+  },
+  {
+   "check": "rectification: recomputed per-frame means equal the receipt rows",
+   "ok": true,
+   "detail": "max abs diff 7.11e-15"
+  },
+  {
+   "check": "aggregation: recomputed equals the receipt rows",
+   "ok": true,
+   "detail": "max abs diff 1.78e-14"
+  },
+  {
+   "check": "plain PSNR: recomputed equals agg",
+   "ok": true,
+   "detail": "max abs diff 7.11e-15"
+  },
+  {
+   "check": "8-bit rule: dump (round minus truncate) equals the three receipt checkpoints",
+   "ok": true,
+   "detail": "LOL/cidnet_woperc dump 0.11029 vs receipt 0.11029; LOL/cidnet_wperc dump 0.03149 vs receipt 0.03149; LOL/retinexformer dump 0.08183 vs receipt 0.08183"
+  },
+  {
+   "check": "printed range rectification, all pairs (\\nSWlo..\\nSWhi) equals table min..max",
+   "ok": true,
+   "detail": "printed -0.26..+9.81, table -0.2634..+9.8097"
+  },
+  {
+   "check": "printed range rectification, paired-supervised pairs (\\nSWtrLo..\\nSWtrHi) equals table min..max",
+   "ok": true,
+   "detail": "printed +1.16..+4.90, table +1.1638..+4.8982"
+  },
+  {
+   "check": "printed range PSNR aggregation, all pairs (\\nAGlo..\\nAGhi) equals table min..max",
+   "ok": true,
+   "detail": "printed +0.82..+3.31, table +0.8162..+3.3102"
+  },
+  {
+   "check": "printed range 8-bit rule, three LOL checkpoints (\\nBITlo..\\nBIThi) equals table min..max",
+   "ok": true,
+   "detail": "printed +0.031..+0.110, table +0.03149..+0.11029"
+  },
+  {
+   "check": "printed pair counts (\\nSWn, \\nSWtrN)",
+   "ok": true,
+   "detail": "printed 18 and 8, table 18 and 8"
+  },
+  {
+   "check": "rendition example kept out of the table: printed absolute score equals receipt",
+   "ok": true,
+   "detail": "printed 5.29 against 22.904 reported; is_a_difference=False"
+  },
+  {
+   "check": "grouped values equal the printed Table 1 rows (to the printed digit)",
+   "ok": true,
+   "detail": "22 printed rows compared"
+  }
+ ],
+ "inputs": {
+  "dump": "numbers/compare_methods.json",
+  "dump_sha256": "208ce6e813ba044d9778c33568773f81b07517f3dcfffd5f7fb9a733dc2975b5"
+ }
+}

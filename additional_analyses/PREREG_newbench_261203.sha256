@@ -1,0 +1,7 @@
+# sha256 of PREREG_newbench_261203.md as recorded at the time (local clock, KST = UTC+9).
+# The two recorded values are hashes of the frozen file kept by the authors:
+#   1d32b50cd103c5947c25aa5675944cb7c696ca016b0083e5e2311823c38b8322  2026-12-03 01:55:21 KST  as first written
+#   69c801d01a1f364ba693912de8a34b5cf321d64bf82c3d0230b1a316ea379b8c  2026-12-03 01:58:54 KST  with amendment 1 appended
+# The copy in this folder replaces five spans of that file by bracketed placeholders (README, "Pre-registration"),
+# so it has a hash of its own, checkable with `sha256sum -c`:
+ad40f997fb5d5007e44dee37b07ad8807d2d49b41c8df1021b0774ab3edc5d87  PREREG_newbench_261203.md

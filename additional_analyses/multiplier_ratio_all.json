@@ -1,0 +1,270 @@
+{
+ "rows": [
+  {
+   "pair": "Sony/retinexformer",
+   "n": 598,
+   "acting": 148,
+   "acting_frac": 0.24749163879598662,
+   "gain_db": 0.20566703344510812,
+   "trained_on_benchmark": true,
+   "over_rate": 0.3310810810810811,
+   "median_p_over_a": 0.9542202962915504,
+   "need_brighten_acting": 0.8243243243243243,
+   "need_brighten_all": 0.5033444816053512,
+   "spearman": 0.4937753806401937
+  },
+  {
+   "pair": "Sony/snrnet",
+   "n": 598,
+   "acting": 128,
+   "acting_frac": 0.2140468227424749,
+   "gain_db": 0.05350282651906533,
+   "trained_on_benchmark": true,
+   "over_rate": 0.3828125,
+   "median_p_over_a": 0.9545537169733445,
+   "need_brighten_acting": 0.6953125,
+   "need_brighten_all": 0.4899665551839465,
+   "spearman": 0.15713697125068668
+  },
+  {
+   "pair": "Sony/lightendiff",
+   "n": 598,
+   "acting": 146,
+   "acting_frac": 0.24414715719063546,
+   "gain_db": 0.05028404889251578,
+   "trained_on_benchmark": false,
+   "over_rate": 0.3082191780821918,
+   "median_p_over_a": 0.8867684159812983,
+   "need_brighten_acting": 0.7397260273972602,
+   "need_brighten_all": 0.5133779264214047,
+   "spearman": 0.1485448218021266
+  },
+  {
+   "pair": "Sony/zerodcepp",
+   "n": 598,
+   "acting": 321,
+   "acting_frac": 0.5367892976588629,
+   "gain_db": -0.01835845202459005,
+   "trained_on_benchmark": false,
+   "over_rate": 0.822429906542056,
+   "median_p_over_a": 1.301076708517564,
+   "need_brighten_acting": 0.205607476635514,
+   "need_brighten_all": 0.20735785953177258,
+   "spearman": 0.6226591977709411
+  },
+  {
+   "pair": "LOL/zerodcepp",
+   "n": 15,
+   "acting": 15,
+   "acting_frac": 1.0,
+   "gain_db": 3.008070186581804,
+   "trained_on_benchmark": false,
+   "over_rate": 0.3333333333333333,
+   "median_p_over_a": 0.9539724225698706,
+   "need_brighten_acting": 0.9333333333333333,
+   "need_brighten_all": 0.9333333333333333,
+   "spearman": 0.5392857142857141
+  },
+  {
+   "pair": "LOL/snrnet",
+   "n": 15,
+   "acting": 13,
+   "acting_frac": 0.8666666666666667,
+   "gain_db": -2.880028489767499,
+   "trained_on_benchmark": true,
+   "over_rate": 0.9230769230769231,
+   "median_p_over_a": 1.075256891938178,
+   "need_brighten_acting": 0.46153846153846156,
+   "need_brighten_all": 0.5333333333333333,
+   "spearman": -0.11538461538461539
+  },
+  {
+   "pair": "LOL/llformer",
+   "n": 15,
+   "acting": 11,
+   "acting_frac": 0.7333333333333333,
+   "gain_db": -2.517104860202219,
+   "trained_on_benchmark": true,
+   "over_rate": 0.8181818181818182,
+   "median_p_over_a": 1.1085325372755273,
+   "need_brighten_acting": 0.45454545454545453,
+   "need_brighten_all": 0.4666666666666667,
+   "spearman": 0.009090909090909092
+  },
+  {
+   "pair": "LOL/gsad",
+   "n": 15,
+   "acting": 13,
+   "acting_frac": 0.8666666666666667,
+   "gain_db": -1.229853990274593,
+   "trained_on_benchmark": true,
+   "over_rate": 0.5384615384615384,
+   "median_p_over_a": 1.0443470358066762,
+   "need_brighten_acting": 0.6923076923076923,
+   "need_brighten_all": 0.6666666666666666,
+   "spearman": -0.30769230769230765
+  },
+  {
+   "pair": "LOL/lightendiff",
+   "n": 15,
+   "acting": 14,
+   "acting_frac": 0.9333333333333333,
+   "gain_db": 0.19313972554857486,
+   "trained_on_benchmark": false,
+   "over_rate": 0.7857142857142857,
+   "median_p_over_a": 1.055488249233121,
+   "need_brighten_acting": 0.7142857142857143,
+   "need_brighten_all": 0.6666666666666666,
+   "spearman": 0.3406593406593406
+  },
+  {
+   "pair": "LOL/uretinex",
+   "n": 15,
+   "acting": 13,
+   "acting_frac": 0.8666666666666667,
+   "gain_db": -1.1747135856226856,
+   "trained_on_benchmark": true,
+   "over_rate": 0.8461538461538461,
+   "median_p_over_a": 1.1464376775881593,
+   "need_brighten_acting": 0.7692307692307693,
+   "need_brighten_all": 0.6666666666666666,
+   "spearman": 0.2692307692307692
+  },
+  {
+   "pair": "LOLv2-real/Retinexformer",
+   "n": 100,
+   "acting": 84,
+   "acting_frac": 0.84,
+   "gain_db": -2.7376232194676344,
+   "trained_on_benchmark": true,
+   "over_rate": 0.7738095238095238,
+   "median_p_over_a": 1.1889530728062732,
+   "need_brighten_acting": 0.47619047619047616,
+   "need_brighten_all": 0.47,
+   "spearman": -0.39607168168472207
+  },
+  {
+   "pair": "LOLv2-real/CIDNet",
+   "n": 100,
+   "acting": 100,
+   "acting_frac": 1.0,
+   "gain_db": -5.52464742766724,
+   "trained_on_benchmark": true,
+   "over_rate": 0.91,
+   "median_p_over_a": 1.3287463725494206,
+   "need_brighten_acting": 0.57,
+   "need_brighten_all": 0.57,
+   "spearman": -0.0780910702204667
+  },
+  {
+   "pair": "LOLv2-real/Zero-DCE++",
+   "n": 100,
+   "acting": 98,
+   "acting_frac": 0.98,
+   "gain_db": -0.8235591475917551,
+   "trained_on_benchmark": false,
+   "over_rate": 0.5510204081632653,
+   "median_p_over_a": 1.06742477572395,
+   "need_brighten_acting": 0.7653061224489796,
+   "need_brighten_all": 0.77,
+   "spearman": 0.26335084555984467
+  },
+  {
+   "pair": "LOLv2-syn/Retinexformer",
+   "n": 100,
+   "acting": 82,
+   "acting_frac": 0.82,
+   "gain_db": -0.6297279019463301,
+   "trained_on_benchmark": true,
+   "over_rate": 0.6463414634146342,
+   "median_p_over_a": 1.0328200269638983,
+   "need_brighten_acting": 0.5609756097560976,
+   "need_brighten_all": 0.57,
+   "spearman": -0.11354904713705771
+  },
+  {
+   "pair": "LOLv2-syn/CIDNet",
+   "n": 100,
+   "acting": 70,
+   "acting_frac": 0.7,
+   "gain_db": -0.6679264203631321,
+   "trained_on_benchmark": true,
+   "over_rate": 0.6571428571428571,
+   "median_p_over_a": 1.0341293412028993,
+   "need_brighten_acting": 0.5428571428571428,
+   "need_brighten_all": 0.54,
+   "spearman": -0.14688128772635817
+  },
+  {
+   "pair": "LOLv2-syn/Zero-DCE++",
+   "n": 100,
+   "acting": 69,
+   "acting_frac": 0.69,
+   "gain_db": -0.12282786139141873,
+   "trained_on_benchmark": false,
+   "over_rate": 0.30434782608695654,
+   "median_p_over_a": 0.9076725355790006,
+   "need_brighten_acting": 0.7391304347826086,
+   "need_brighten_all": 0.68,
+   "spearman": -0.46616733649981734
+  },
+  {
+   "pair": "LOLv1/Retinexformer",
+   "n": 15,
+   "acting": 13,
+   "acting_frac": 0.8666666666666667,
+   "gain_db": -2.6861725785777972,
+   "trained_on_benchmark": true,
+   "over_rate": 0.7692307692307693,
+   "median_p_over_a": 1.0843473803433221,
+   "need_brighten_acting": 0.7692307692307693,
+   "need_brighten_all": 0.8,
+   "spearman": -0.3626373626373627
+  },
+  {
+   "pair": "LOLv1/CIDNet",
+   "n": 15,
+   "acting": 11,
+   "acting_frac": 0.7333333333333333,
+   "gain_db": -1.30030619261725,
+   "trained_on_benchmark": true,
+   "over_rate": 0.8181818181818182,
+   "median_p_over_a": 1.0752015122272736,
+   "need_brighten_acting": 0.7272727272727273,
+   "need_brighten_all": 0.7333333333333333,
+   "spearman": -0.33636363636363636
+  }
+ ],
+ "summary": {
+  "sony_over_rate": {
+   "Sony/retinexformer": 0.3310810810810811,
+   "Sony/snrnet": 0.3828125,
+   "Sony/lightendiff": 0.3082191780821918,
+   "Sony/zerodcepp": 0.822429906542056
+  },
+  "other_over_rate_range": [
+   0.30434782608695654,
+   0.9230769230769231
+  ],
+  "other_pairs_majority_over": 12,
+  "other_pairs": 14,
+  "sony_median_ratio": {
+   "Sony/retinexformer": 0.9542202962915504,
+   "Sony/snrnet": 0.9545537169733445,
+   "Sony/lightendiff": 0.8867684159812983,
+   "Sony/zerodcepp": 1.301076708517564
+  },
+  "other_median_ratio_range": [
+   0.9076725355790006,
+   1.3287463725494206
+  ],
+  "sony_spearman_range": [
+   0.1485448218021266,
+   0.6226591977709411
+  ],
+  "other_spearman_range": [
+   -0.46616733649981734,
+   0.5392857142857141
+  ]
+ }
+}
