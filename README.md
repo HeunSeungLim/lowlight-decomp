@@ -23,6 +23,31 @@ the recorded outputs in numbers/compare_methods.json. With the model files absen
 leaves the arm out of the measurement and carries its recorded rows over into the dump it writes
 (numbers/NEWBASE_ar.md).
 
+## Added after the reviews (December 2026)
+
+`additional_analyses/` holds the analyses run after the reviews. Its README gives every table and the script that
+rebuilds it; the short version:
+
+| Question | Result | Section in its README |
+|---|---|---|
+| Does the correction's precondition predict its effect on benchmarks with other saturation statistics? | On five further benchmarks (LOLv2-real largely re-splits LOL-v1) the precondition fails (training-reference saturation 20-54%, against 100% on Sony) and PSNR falls in all nine model-benchmark pairs (0.1-5.8 dB; seven with a 95% interval that excludes zero, the two Zero-DCE++ pairs not), as the sign rule predicts. The gain side of the sign rule still rests on Sony alone, and in the manuscript the sign was right in 7 of 10 pairs (the exceptions: Zero-DCE++ +3.0 dB and LightenDiffusion +0.2 dB on LOL-v1, where the precondition fails, and Zero-DCE++ -0.02 dB on Sony, where it holds). Of the other predictions written down beforehand, three of the first plan failed as stated (T2b: no loss where the reference saturates and a loss elsewhere; T3: multiplier ranked with the oracle gain; T5: training dispersion below test dispersion), and in the second plan T5 failed on SMID and T2 could not be decided on SDSD-outdoor; on SDSD-indoor even the five folders whose reference saturates lose 2.5 dB on average (interval -4.2 to -0.8). | (a), (d), (j) |
+| How does the block fit change the error in each frequency band, per method? | With one gain per 16-pixel block, fitted to the reference as an oracle, it removes 23-66% of the low-frequency error energy in all 18 method-benchmark pairs of Table 1. High-frequency error energy falls in four pairs (by up to 5.3%) and rises in fourteen: by 9.9-49.7% for the four LOL-v1 methods with the lowest PSNR and by less than 5% in the other ten. With a bilinearly interpolated gain it falls in nine pairs, and for those four methods it still rises by 6.1-47.7%. | (b) |
+| Is the global term a generalisation gap? | The test dispersion of the oracle global gain is at least twice the training dispersion in 5 of 11 model-benchmark pairs and not in the other 6 (a threshold set after the results had been seen); in four of those six the training dispersion is the larger (point estimates; of these four, a test of equal variances rejects only for CIDNet on LOLv2-real, p = 0.038 unadjusted, and it was not run for SMID). | (c), (j) |
+| Does the prescribed multiplier follow the oracle gain? | On Sony, by frame counts without an interval, 70-82% of the frames the rule changes need brightening for Retinexformer, SNR-Net and LightenDiffusion, against about 50% of all frames; for Zero-DCE++ the share is at its base rate (21%), so about four in five frames the rule changes would need darkening. Scene by scene it is not shown for Retinexformer, the only Sony model given a scene-level interval: the rank correlation of multiplier and oracle gain is 0.33 with an interval that includes zero. Outside Sony the rule brightens more than the oracle in most changed frames for 12 of the 14 pairs of (d); over those 14 and the three pairs of (j), the rank correlations on changed frames run from -0.47 to +0.61. | (d), (j) |
+| Is the short-exposure input less correlated with the reference than the output, in every band and exposure? | In all 33 band-exposure cells for Retinexformer and SNR-Net, in 31 of 33 for LightenDiffusion and in 7 of 33 for Zero-DCE++. | (e) |
+| What does reference-mean rectification do to rankings? | It changes the order of 8 of 55 pairs of methods on LOL-v1 and 2 of 21 on Sony. On LOL-v1 the rectified score stays within 0.6 dB of the score after the oracle global gain and orders the eleven methods in the same way as that score; on Sony it is below that score for every method (by 0.12-1.39 dB) and orders one pair of methods differently. This comparison was made after the rankings had been seen. | (f) |
+| The price of each protocol choice, pair by pair | A table for the 18 pairs: `additional_analyses/tab_protocol.txt`. | (f) |
+| Do the error shares separate by how a method was trained? | Not in these data: on both benchmarks the global-share ranges of the paired-supervised group and of the unpaired, zero-reference or self-supervised group overlap (LOL-v1: 41.4-80.9% and 62.7-86.5%), and training type is confounded with PSNR level. Each of the seven methods run on both benchmarks has a larger global share on LOL-v1 than on Sony. | (g), `additional_analyses/tab_shares.txt` |
+
+Terms are defined under "Definitions used throughout" in that README, and section (h) lists the corrections to the
+manuscript. The plan for (a), which also covers T5 of (c), and the plan for (j) were written down before any result
+of the correction on their new benchmarks had been seen; the amendment of the plan for (j) was appended while its
+test runs were already under way, as (j) states. The record is our own (file hashes and local times). The plans
+state what they cover, and everything else in that README was added without a plan written in advance. A third
+benchmark of the first plan was dropped at its harness check, before any result of the correction. Section (i) and
+the end of (j) state which results were recomputed by separately written scripts. A script rebuilds every table of
+that README, though not this summary, from the result files and compares it cell by cell.
+
 ## Environment
 
 The audit below was run, and exits with status 0, under Python 3.11.15 with NumPy 2.4.4. It needs `pdftotext`

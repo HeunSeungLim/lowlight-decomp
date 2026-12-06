@@ -24,9 +24,9 @@ the result with this text cell by cell and also checks the numbers in the runnin
 - (c) The standard deviation of the oracle global gain is at least twice as large on test frames as on
   training frames in four of eight pairs, and not in the other four. With the three pairs of (j) it is five
   of eleven.
-- (d) The data do not show that the prescribed multiplier follows the oracle gain scene by scene. For
-  Retinexformer on Sony the scene-level Pearson correlation rests on one scene, and the rank correlation has
-  an interval that includes zero.
+- (d) For Retinexformer on Sony, the only model given a scene-level interval, the data do not show that the
+  prescribed multiplier follows the oracle gain scene by scene: the scene-level Pearson correlation rests on one
+  scene, and the rank correlation has an interval that includes zero.
 - (e) The statement that the short-exposure input correlates with the reference less than the output does, in
   every band and exposure, holds for Retinexformer and SNR-Net, in 31 of 33 cells for LightenDiffusion, and not
   for Zero-DCE++.
@@ -53,7 +53,7 @@ the result with this text cell by cell and also checks the numbers in the runnin
     newbench_infer.py                  (a) (c) inference on LOL-v1, LOLv2-real, LOLv2-syn    -> stats/*.npz
     newbench_anchor.py                 (a) (c) the analysis of the plan                      -> newbench_anchor.json
     newbench_posthoc.py                (a) summaries added after the results were seen       -> newbench_posthoc.json
-    band_blockfit_per_method.py        (b) band energies before and after the block fit      -> band_blockfit_per_method.json, band_blockfit_per_method_frames.npz
+    band_blockfit_per_method.py        (b) band energies with and without the block fit      -> band_blockfit_per_method.json, band_blockfit_per_method_frames.npz
     multiplier_vs_oracle_all.py        (d) multiplier and oracle gain, pairs of the manuscript -> multiplier_vs_oracle_all.json, multiplier_vs_oracle_all_frames.npz
     multiplier_ratio_all.py            (d) the same quantities for all eighteen pairs        -> multiplier_ratio_all.json
     scene_level_robustness.py          (d) scene-level correlation, Retinexformer on Sony    -> scene_level_robustness.json
@@ -171,7 +171,8 @@ The plan. The predictions, the models and the thresholds were written down in `P
 translation. The record is the authors' own: the hash of the file and the local time were noted when it was
 written (`PREREG_newbench_261203.sha256`) and there is no external timestamp. The copy in this folder differs
 from that file in five lines, in which the identifiers of the comments being answered, the name of the reply
-document and one local directory path are replaced by bracketed placeholders; every other byte is unchanged.
+document and one local directory path are replaced by bracketed placeholders; apart from a particle of the
+Korean text next to a placeholder in one line, every other byte is unchanged.
 Its hash therefore is not the recorded one. The field `prereg_sha256` of `newbench_anchor.json` is the second
 recorded hash, that of the unredacted file with its amendment, and running `newbench_anchor.py` again writes
 the hash of the copy in its place.
@@ -239,6 +240,8 @@ CIDNet on LOLv2-real. The setting its authors recommend multiplies the output by
 value exceeds 0.80 and the rule first undoes that scaling. The next table splits the loss of the main setting.
 The two parts do not add exactly to the total, because the rule applied to the two outputs does not give
 identical images.
+The split was added after the results had been seen; the run without that scaling is one of the secondary
+variants of the plan.
 
 <!-- table: alpha_split -->
 | quantity | dB |
@@ -262,6 +265,7 @@ alpha effect above.
 | LOLv2-syn | 33.56 | Retinexformer -0.630; CIDNet -0.668 | -0.649 | new |
 | Sony | 100.00 | Retinexformer +0.206; SNR-Net +0.054 | +0.130 | manuscript |
 
+Not part of the plan: the next three tables come from the audit of (i), run after the results had been seen.
 With the same two models on the three LOL-family benchmarks (LOL-v1 from the post hoc table below), the audit
 of (i) resampled images, and distinct references on LOLv2-real, and counted how often the order of the three
 benchmark means agrees with the order of s_B. For Retinexformer alone the order of LOLv2-real and LOL-v1 is
@@ -351,7 +355,7 @@ earlier LOL-v2 measurement (`numbers/measure_LOLv2.json`) and of Table 1.
 | Zero-DCE++, LOL-v1 | 15 | 15.3441 | 15.34 | yes |  |
 
 For CIDNet on LOLv2-real a few output values differ visibly between the two inference runs. The audit of (i)
-counted them; the pooled gain is not affected.
+counted them after the results had been seen (not part of the plan); the pooled gain is not affected.
 
 <!-- table: rerun_difference -->
 | CIDNet best_PSNR at alpha = 0.80 on LOLv2-real, two inference runs | value |
@@ -386,7 +390,7 @@ threshold. The outcome of T1 does not depend on that choice within the range tri
 99 percent at every threshold of that table. Section (j) repeats the check on three more benchmarks; they
 fail the precondition as well.
 
-## (b) Low- and high-frequency error energy before and after the block fit
+## (b) Error energy by frequency band, with and without the block fit
 
 What was measured. For every method-benchmark pair of Table 1 and every frame, the output y is multiplied by
 its oracle global gain a*; E0 = a* y - g is the residual in RGB on the 0 to 255 scale, not clipped. The block
@@ -494,7 +498,9 @@ What was measured. The manuscript reports the standard deviation (SD) of a* over
 frames for Retinexformer on Sony and reads the difference as a generalisation gap. Prediction T5 of the plan
 extended this to seven more pairs. The SDs of the first columns are population SDs. The audit columns use
 sample SDs, an interval from resampling training and test frames separately, and the Brown-Forsythe test of
-equal variances (Levene's test centred at the median).
+equal variances (Levene's test centred at the median). The audit columns, and the reading of a test SD at least
+twice the training SD used in the summary, in (h) and below, were added after the results had been seen; the
+prediction of the plan is the column "training below test".
 
 <!-- table: sd_pairs -->
 | model | benchmark | training frames | test frames | SD of a*, training | SD of a*, test | test / training | training below test | source | audit: ratio of the sample SDs | bootstrap 95% interval | Brown-Forsythe p |
@@ -768,7 +774,7 @@ is not a row of Table 1.
 | PSNR aggregation, all pairs | 18 | +0.82 | +3.31 |
 
 The 8-bit rule is negative for two Sony pairs, so the sign of that choice is not fixed. The rendition example
-of the manuscript is an absolute score under a mismatched rendition, not a difference, and stays out of the
+of the manuscript is the score of a checkpoint on a rendition other than its own, not a difference, and stays out of the
 table; `tab_protocol.txt` repeats it.
 
 Order of the methods. Rectification alone changes the order of some method pairs; aggregation by pooled mean
@@ -952,7 +958,9 @@ correlations are over 11 and 7 methods.
 `newbench_anchor.py` or `newbench_infer.py`. Its first stage recomputes everything from the float outputs and
 the reference images with its own percentile, metric and bootstrap (and its own seed); its second stage opens
 the result files of (a) and compares. Bootstrap intervals are compared with a tolerance that allows for the
-different seed.
+different seed. The whole audit was run after the results had been seen; besides the recomputation, its first and
+third stages make further attempts to refute them, and the re-split, reference-level and benchmark-order tables
+of (a), among others, come from these.
 
 <!-- table: audit_summary -->
 | item | value |
@@ -1043,12 +1051,21 @@ The plan. `PREREG2_smid_sdsd_261203.md` was written on 3 December 2026, before a
 been downloaded; `PREREG2_smid_sdsd_261203_en.md` is a translation. As in (a) the record is the authors' own:
 the hash of the file and the local time were noted when it was written and again when it was amended
 (`PREREG2_smid_sdsd_261203.sha256`), and there is no external timestamp. Amendment 1 was appended after the
-split sizes and the precondition statistic had been computed from the training references, and before a model
-output, a PSNR or a gain existed for any test or training frame. It records s_B, notes that T3 is stated only
+split sizes and the precondition statistic had been computed from the training references, and before any file
+of per-frame results had been written. The wording of the amendment itself, that no model output, PSNR or gain
+had been computed yet, is not right. The run logs and the record of the working session, kept by the authors and
+not shipped, show that the three test runs had already started when it was appended (the times are in
+`PREREG2_smid_sdsd_261203.sha256`) and had computed per-frame PSNR and gains in memory for part of their frames;
+that the SMID run, on another machine, logged a running PSNR of its first test frames, before the rule, within a
+few seconds of it, in a log that was read during the run (read before the amendment, it showed only the split
+sizes; its first PSNR line was read about eleven seconds after the amendment); and that the first file of
+per-frame results was written about seven minutes later.
+Amendment 1 records s_B, notes that T3 is stated only
 for a benchmark on which the precondition holds and therefore applies to none of the three, and adds intervals
 for the two groups of T2; no decision rule was changed. The copy in this folder differs from the frozen file in
 six lines, in which the name of the reply document, the name of a table of replies and two machine names are
-replaced by bracketed placeholders, eight in all; every other byte is unchanged. Its hash therefore is not a
+replaced by bracketed placeholders, eight in all; apart from a particle of the Korean text next to a placeholder
+in two lines, every other byte is unchanged. Its hash therefore is not a
 recorded one. The field `prereg_sha256` of `smid_sdsd_anchor.json` is the second recorded hash, and running
 `smid_sdsd_analyze.py` again writes the hash of the copy in its place.
 
@@ -1066,7 +1083,8 @@ frames of SDSD-outdoor were computed on the CPU. Script and checkpoints are the 
 The precondition fails on all three benchmarks, so the sign rule predicts a loss in each pair, and T3 applies
 to none of them.
 
-Harness check, passed before the results were read. The mean float PSNR over the test frames, the score of the
+Harness check, passed on each benchmark before the gains of the rule on it were read; the printout that gave its
+PSNR also gave the test-frame SD of a* used by T5 and the number of frames the rule brightens. The mean float PSNR over the test frames, the score of the
 official test script, agrees with the value reported for Retinexformer within 0.05 dB on each benchmark.
 
 <!-- table: smid_harness -->

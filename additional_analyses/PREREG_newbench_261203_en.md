@@ -1,12 +1,12 @@
 # Anchor precondition check on new benchmarks: pre-registration
 
 Translation; the Korean file `PREREG_newbench_261203.md` is the frozen original. The copy of it in this folder
-carries five bracketed placeholders (see "Pre-registration" in the README of this folder), and the translation
+carries seven bracketed placeholders in five lines (see "The plan." in section (a) of the README of this folder), and the translation
 follows that copy line by line. Directory names such as `repro/` and `method_260909` are those of the working
 tree at the time; in this release they are `numbers/` and `numbers/method_260909`.
 
 Written: 2026-12-03, before seeing a single anchor result on the benchmarks below.
-Comments addressed: [comment A] (an independent dataset with a different saturation distribution), [comment B] (predictive power of the precondition), [comment C] (train-versus-test dispersion of the gain, on other models).
+Comments addressed: [comment A] (an independent benchmark whose references saturate differently), [comment B] (predictive power of the precondition), [comment C] (train-versus-test dispersion of the gain, on other models).
 
 ## 1. Scope (fixed)
 

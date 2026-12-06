@@ -1,7 +1,15 @@
-# sha256 of PREREG2_smid_sdsd_261203.md as recorded at the time (local clock, KST = UTC+9).
+# sha256 of PREREG2_smid_sdsd_261203.md: the hashes and times were recorded at the time (local clock, KST = UTC+9).
+# The notes after them were rewritten on 2026-12-06. The note written with the second hash read
+#   "(amendment 1 appended, before any test-frame result existed)"; the run logs and the record of the working session
+#   show that this was not right, as below.
 # The recorded values are hashes of the frozen file kept by the authors:
 #   e420bb580c2556cc165717f4b794935f390ff0f12f167e6172046c44d8611901  2026-12-03 08:32:21 KST  as first written, before any download had succeeded
-#   a13872c4e1aa946a004eee6aa973fbe0517ca4ea5f3f681e9c444aad03baf7e2  2026-12-03 11:37:30 KST  with amendment 1 appended, before any result on a test frame existed
-# The copy in this folder replaces 8 spans of that file, in 6 lines, by bracketed placeholders
+#   a13872c4e1aa946a004eee6aa973fbe0517ca4ea5f3f681e9c444aad03baf7e2  2026-12-03 11:37:30 KST  with amendment 1 appended, while the test runs were under way
+#      (SDSD-indoor started about 11:28 and SDSD-outdoor about 11:31 KST; SMID about 11:36 by the clock of its GPU
+#      machine) and before any file of per-frame results had been written (first at 11:44 KST); the SMID run had logged a running PSNR of its first
+#      test frames within a few seconds of 11:37:30, in a log on that machine that was read during the run
+#      (at 11:36:33 and 11:36:55 KST it showed the split sizes only; its first PSNR line was read at about 11:37:42 KST)
+# The copy in this folder replaces 8 spans of that file, in 6 lines, by bracketed placeholders and adjusts the
+# Korean particle after two of them
 # (README, section (j)), so it has a hash of its own, checkable with `sha256sum -c`:
 4cf79a1bbb51fe13f668301571e6317af557dc60e4e149ee017b39f510ec8efc  PREREG2_smid_sdsd_261203.md

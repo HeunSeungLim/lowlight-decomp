@@ -181,7 +181,7 @@ A(f"  8-bit rule, {len(bit18)} pairs from the dump {min(bit18):+.3f} .. {max(bit
 A(f"                                     negative on {sum(1 for x in bit18 if x < 0)} Sony pairs, so the sign of this choice is not fixed)")
 A(f"  PSNR aggregation, 18 pairs         {min(agg_all):.2f} .. {max(agg_all):.2f}   printed {MAC['nAGlo']} .. {MAC['nAGhi']}")
 A("")
-A("Kept apart from the table (an absolute score under a mismatched rendition, not a controlled difference):")
+A("Kept apart from the table (the score of a checkpoint on a rendition other than its own, not a controlled difference):")
 A(f"  the checkpoint of CIDNet scores {ren['cross_variant_psnr_round']:.2f} dB (rounding; {ren['cross_variant_psnr_trunc']:.2f} truncating) on the other Sony rendition,")
 A(f"  {ren['frames']} frames, against the {ren['reported_on_its_own']:.3f} dB it reports on its own rendition.")
 open(f"{OUT}/tab_protocol.txt", "w").write("\n".join(txt) + "\n")

@@ -1,4 +1,4 @@
-"""Low- and high-frequency error energy before and after the 16-pixel block-gain fit, per method.
+"""Error energy per frequency band with and without the 16-pixel block-gain fit, per method.
 
 For every method-benchmark pair of Table 1, and every frame:
   1. oracle global gain a* = <y,g>/<y,y>; residual E0 = a* y - g              (0-255 scale, unclipped, RGB)

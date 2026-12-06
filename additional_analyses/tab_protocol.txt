@@ -38,6 +38,6 @@ Ranges (table min..max) against what the manuscript prints:
                                      negative on 2 Sony pairs, so the sign of this choice is not fixed)
   PSNR aggregation, 18 pairs         0.82 .. 3.31   printed 0.82 .. 3.31
 
-Kept apart from the table (an absolute score under a mismatched rendition, not a controlled difference):
+Kept apart from the table (the score of a checkpoint on a rendition other than its own, not a controlled difference):
   the checkpoint of CIDNet scores 5.29 dB (rounding; 5.31 truncating) on the other Sony rendition,
   598 frames, against the 22.904 dB it reports on its own rendition.
